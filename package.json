@@ -1,0 +1,77 @@
+{
+  "name": "qa-toolbox",
+  "version": "1.1.0",
+  "description": "Full-stack Playwright E2E QA toolkit, silent-API network sentinel, multi-framework coverage auditor, automated HTML ledger/executive reporter, and AI Agent Skill.",
+  "keywords": [
+    "playwright",
+    "e2e",
+    "qa",
+    "testing",
+    "coverage",
+    "network-sentinel",
+    "html-report",
+    "ai-skill",
+    "vue",
+    "react",
+    "uniapp",
+    "semantic-testing",
+    "anti-hardcode",
+    "playwright-reporter"
+  ],
+  "author": "zhanghaonan <https://github.com/zhang19991205>",
+  "license": "MIT",
+  "homepage": "https://github.com/zhang19991205/qa-toolbox#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhang19991205/qa-toolbox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zhang19991205/qa-toolbox/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "qa-toolbox": "bin/qa-toolbox.mjs"
+  },
+  "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./runtime": {
+      "types": "./types/runtime.d.ts",
+      "import": "./src/runtime/index.mjs"
+    },
+    "./reporter": {
+      "types": "./types/reporter.d.ts",
+      "import": "./src/reporter/index.mjs"
+    }
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "templates",
+    "types",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/qa-toolbox.test.mjs",
+    "pack:check": "npm pack --dry-run"
+  }
+}

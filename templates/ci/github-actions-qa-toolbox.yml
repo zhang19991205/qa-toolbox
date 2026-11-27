@@ -1,0 +1,53 @@
+name: QA-Toolbox Full-Stack E2E
+
+on:
+  pull_request:
+    branches: [main, develop]
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: ./e2e-tests
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Run Smoke + Core E2E
+        working-directory: ./e2e-tests
+        env:
+          E2E_APP_BASE_URL: ${{ secrets.E2E_APP_BASE_URL }}
+          E2E_ADMIN_BASE_URL: ${{ secrets.E2E_ADMIN_BASE_URL }}
+          E2E_SECRET: ${{ secrets.E2E_SECRET }}
+        run: npx playwright test
+
+      - name: Generate QA Ledger & Executive HTML Report
+        if: always()
+        working-directory: ./e2e-tests
+        run: npx qa-toolbox report
+
+      - name: Upload QA Reports & Failure Traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-toolbox-reports
+          path: |
+            e2e-tests/reports/
+            e2e-tests/test-results/
+
+      - name: Send Webhook Summary
+        if: always() && secrets.QA_TOOLBOX_WEBHOOK_URL != ''
+        working-directory: ./e2e-tests
+        env:
+          QA_TOOLBOX_WEBHOOK_URL: ${{ secrets.QA_TOOLBOX_WEBHOOK_URL }}
+        run: npx qa-toolbox notify --provider feishu
